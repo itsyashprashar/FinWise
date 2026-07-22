@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinWise — Smart Finance Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SCREEN 1: CATEGORY ONBOARDING ============ -->
+<section id="coverScreen" class="cover-screen">
+  <div class="cover-book">
+    <header class="cover-top">
+      <div class="cover-brand-row">
+        <div class="cover-brand">
+          <span class="brand-mark">₹</span>
+          <div class="brand-copy">
+            <p class="brand-title">FinWise</p>
+            <p class="brand-sub">Smart Finance Manager</p>
+          </div>
+        </div>
+      </div>
+      <div class="cover-step">Personalize your experience</div>
+    </header>
+
+    <div class="cover-hero">
+      <p class="eyebrow">PERSONALIZE YOUR FINWISE</p>
+      <h1 class="cover-title">Choose how you manage your money</h1>
+      <p class="cover-sub">Select the profile that best matches your financial life. We'll personalize your categories, budgets, and insights accordingly.</p>
+    </div>
+
+    <div class="category-grid">
+      <button class="category-card" type="button" data-mode="student">
+        <div class="category-card-header">
+          <div class="category-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="category-icon">
+              <path d="M4 8.75 12 4l8 4.75-8 4.75L4 8.75Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+              <path d="M4 8.75v4.25l8 4.75 8-4.75V8.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+              <path d="M12 13.5v7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="category-header-copy">
+            <p class="category-name">Student</p>
+            <p class="category-desc">Stay on top of college expenses, allowance and everyday spending.</p>
+          </div>
+        </div>
+        <div class="category-features">
+          <div class="feature-row"><span class="feature-dot"></span><span>Allowance & savings</span></div>
+          <div class="feature-row"><span class="feature-dot"></span><span>Fees & hostel</span></div>
+          <div class="feature-row"><span class="feature-dot"></span><span>Food & travel</span></div>
+        </div>
+        <span class="category-check" aria-hidden="true">✔</span>
+      </button>
+
+      <button class="category-card" type="button" data-mode="professional">
+        <div class="category-card-header">
+          <div class="category-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="category-icon">
+              <path d="M4 8.5h16v10.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+              <path d="M8 8.5V6.5h8v2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="category-header-copy">
+            <div class="category-title-badge-row">
+              <p class="category-name">Working Professional</p>
+              <span class="category-badge">POPULAR</span>
+            </div>
+            <p class="category-desc">Manage your salary, monthly commitments and long-term financial growth.</p>
+          </div>
+        </div>
+        <div class="category-features">
+          <div class="feature-row"><span class="feature-dot"></span><span>Salary & expenses</span></div>
+          <div class="feature-row"><span class="feature-dot"></span><span>EMIs & bills</span></div>
+          <div class="feature-row"><span class="feature-dot"></span><span>Investments</span></div>
+        </div>
+        <span class="category-check" aria-hidden="true">✔</span>
+      </button>
+
+      <button class="category-card" type="button" data-mode="home">
+        <div class="category-card-header">
+          <div class="category-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="category-icon">
+              <path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+              <path d="M6 10.75v8.75h4.5V14h3v5.5H18V10.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="category-header-copy">
+            <p class="category-name">Home / Family</p>
+            <p class="category-desc">Organize household spending, family budgets and shared financial goals.</p>
+          </div>
+        </div>
+        <div class="category-features">
+          <div class="feature-row"><span class="feature-dot"></span><span>Household budget</span></div>
+          <div class="feature-row"><span class="feature-dot"></span><span>Bills & utilities</span></div>
+          <div class="feature-row"><span class="feature-dot"></span><span>Family savings</span></div>
+        </div>
+        <span class="category-check" aria-hidden="true">✔</span>
+      </button>
+    </div>
+
+    <div class="cover-footer">
+      <button class="btn-primary continue-btn" id="continueBtn" disabled>Continue to Dashboard →</button>
+      <p class="cover-note">You can change this anytime from Settings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2: MAIN APP ============ -->
+<div id="appScreen" class="app-shell hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-mark">₹</span>
+        <span class="brand-name">FinWise</span>
+      </div>
+      <div class="active-mode" id="activeModeChip">Student Passbook</div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-ic">▣</span>Dashboard</button>
+      <button class="nav-item" data-view="transactions"><span class="nav-ic">≡</span>Transactions</button>
+      <button class="nav-item" data-view="budgets"><span class="nav-ic">◎</span>Budgets</button>
+      <button class="nav-item" data-view="goals"><span class="nav-ic">◆</span>Goals</button>
+      <button class="nav-item" data-view="reports"><span class="nav-ic">▤</span>Reports</button>
+      <button class="nav-item" data-view="settings"><span class="nav-ic">⚙</span>Settings</button>
+    </nav>
+
+    <button class="switch-mode-btn" id="switchModeBtn">↺ Switch Passbook</button>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div>
+        <h2 id="viewTitle">Dashboard</h2>
+        <p id="viewSubtitle" class="muted">Here's where your money stands today.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">☾</button>
+        <button class="btn-primary" id="addTxnBtn">+ Add Entry</button>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <section class="view" id="view-dashboard">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <p class="summary-label">Balance</p>
+          <p class="summary-value" id="statBalance">₹0</p>
+          <span class="summary-tag neutral">Current</span>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Income</p>
+          <p class="summary-value credit" id="statIncome">₹0</p>
+          <span class="summary-tag credit">This month</span>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Expense</p>
+          <p class="summary-value debit" id="statExpense">₹0</p>
+          <span class="summary-tag debit">This month</span>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Savings Rate</p>
+          <p class="summary-value" id="statSavings">0%</p>
+          <span class="summary-tag amber">Of income</span>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="panel">
+          <p class="panel-title">Spend by category</p>
+          <canvas id="categoryChart" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Income vs Expense (6 months)</p>
+          <canvas id="trendChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <p class="panel-title">Recent entries</p>
+          <button class="link-btn" data-view-link="transactions">View all →</button>
+        </div>
+        <div id="recentList" class="ledger"></div>
+      </div>
+    </section>
+
+    <!-- ===== TRANSACTIONS VIEW ===== -->
+    <section class="view hidden" id="view-transactions">
+      <div class="filter-bar">
+        <input type="text" id="searchTxn" placeholder="Search particulars…" class="input">
+        <select id="filterCategory" class="input"></select>
+        <select id="filterType" class="input">
+          <option value="all">All types</option>
+          <option value="credit">Credit</option>
+          <option value="debit">Debit</option>
+        </select>
+      </div>
+      <div class="panel">
+        <div class="ledger-head">
+          <span>Date</span><span>Particulars</span><span>Category</span><span>Debit</span><span>Credit</span><span></span>
+        </div>
+        <div id="fullLedger" class="ledger"></div>
+        <p id="emptyTxnMsg" class="empty-state hidden">No entries yet. This page is blank — write your first one with “+ Add Entry”.</p>
+      </div>
+    </section>
+
+    <!-- ===== BUDGETS VIEW ===== -->
+    <section class="view hidden" id="view-budgets">
+      <div class="panel">
+        <div class="panel-head">
+          <p class="panel-title">Set monthly limits</p>
+        </div>
+        <div id="budgetForm" class="budget-form"></div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Budget usage</p>
+        <div id="budgetBars" class="budget-bars"></div>
+      </div>
+    </section>
+
+    <!-- ===== GOALS VIEW ===== -->
+    <section class="view hidden" id="view-goals">
+      <div class="panel-head" style="margin-bottom:16px;">
+        <p class="panel-title">Savings goals</p>
+        <button class="btn-primary" id="addGoalBtn">+ New Goal</button>
+      </div>
+      <div id="goalsGrid" class="goals-grid"></div>
+      <p id="emptyGoalMsg" class="empty-state hidden">No goals yet. Name what you're saving for and give it a number.</p>
+    </section>
+
+    <!-- ===== REPORTS VIEW ===== -->
+    <section class="view hidden" id="view-reports">
+      <div class="panel">
+        <p class="panel-title">Monthly summary</p>
+        <div id="reportSummary" class="report-summary"></div>
+        <button class="btn-primary" id="exportCsvBtn">⬇ Export as CSV</button>
+        <button class="btn-secondary" id="printReportBtn">🖨 Print / Save as PDF</button>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS VIEW ===== -->
+    <section class="view hidden" id="view-settings">
+      <div class="panel">
+        <p class="panel-title">Passbook mode</p>
+        <p class="muted" style="margin-bottom:12px;">Switching mode changes your category list. Existing entries stay untouched.</p>
+        <div class="mode-grid small">
+          <button class="mode-card" data-mode="student"><span class="mode-icon">🎓</span><span class="mode-name">Student</span></button>
+          <button class="mode-card" data-mode="professional"><span class="mode-icon">💼</span><span class="mode-name">Professional</span></button>
+          <button class="mode-card" data-mode="home"><span class="mode-icon">🏠</span><span class="mode-name">Home</span></button>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Data</p>
+        <button class="btn-secondary" id="clearDataBtn">🗑 Clear all data</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ MODAL: ADD TRANSACTION ============ -->
+<div id="txnModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <p class="panel-title">New ledger entry</p>
+      <button class="modal-close" id="closeTxnModal">×</button>
+    </div>
+    <form id="txnForm">
+      <label class="field">
+        <span>Particulars</span>
+        <input type="text" id="txnParticulars" placeholder="e.g. Canteen lunch" required>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Amount (₹)</span>
+          <input type="number" id="txnAmount" min="1" step="0.01" required>
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input type="date" id="txnDate" required>
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span>Category</span>
+          <select id="txnCategory" required></select>
+        </label>
+        <label class="field">
+          <span>Type</span>
+          <select id="txnType">
+            <option value="debit">Debit (money out)</option>
+            <option value="credit">Credit (money in)</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Receipt image (optional)</span>
+        <input type="file" id="txnReceipt" accept="image/*">
+        <span class="hint">Stored only for this session preview — hook up Multer + ImageKit on the backend to persist it.</span>
+      </label>
+      <button type="submit" class="btn-primary full">Save entry</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL: ADD GOAL ============ -->
+<div id="goalModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <p class="panel-title">New savings goal</p>
+      <button class="modal-close" id="closeGoalModal">×</button>
+    </div>
+    <form id="goalForm">
+      <label class="field">
+        <span>Goal name</span>
+        <input type="text" id="goalName" placeholder="e.g. New laptop" required>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Target amount (₹)</span>
+          <input type="number" id="goalTarget" min="1" required>
+        </label>
+        <label class="field">
+          <span>Already saved (₹)</span>
+          <input type="number" id="goalSaved" min="0" value="0">
+        </label>
+      </div>
+      <label class="field">
+        <span>Target date</span>
+        <input type="date" id="goalDeadline" required>
+      </label>
+      <button type="submit" class="btn-primary full">Create goal</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
